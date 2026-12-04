@@ -5,7 +5,7 @@ import { appOwner } from '../../../data/apps';
 
 // Privacy policy of the Duellum iOS app, linked from App Store Connect.
 // Source of truth for the text: duellum/docs/release/privacidad.html; keep both in sync.
-const updated = '25/10/2026';
+const updated = '04/12/2026';
 const controller = appOwner.name;
 const email = appOwner.email;
 const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en: 'eu-west-1 (Ireland, EU)' };
@@ -47,6 +47,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
         <tr><td>ID de usuario</td><td>Identificador interno aleatorio (UUID)</td><td>Se genera automáticamente.</td></tr>
         <tr><td>Nombre visible</td><td>El nombre que ve tu pareja en el Duelo</td><td>Administrador o usuario.</td></tr>
         <tr><td>Progreso de aprendizaje</td><td>XP, racha, lecciones completadas, objetivo diario, corazones, gemas, errores para repasar, resultados del test de nivel, grupo de pareja</td><td>Se genera al usar la app.</td></tr>
+        <tr><td>Datos de notificaciones</td><td>Token de notificaciones de Apple e identificador del dispositivo</td><td>Se registran al usar la app con <em>Perfil → Notificaciones</em> activado.</td></tr>
       </table>
     </div>
     <p><strong>No tratamos</strong>: ubicación, contactos, fotos, datos de pago, identificadores publicitarios ni datos de uso con fines de analítica. Tampoco guardamos grabaciones de voz (ver apartado 6).</p>
@@ -57,6 +58,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
       <li>Guardar y sincronizar tu progreso entre dispositivos (y conservarlo sin conexión).</li>
       <li>Mostrar a tu pareja, dentro del Duelo, tu nombre visible, tu racha, tu XP y tu unidad actual, y a ti los suyos.</li>
       <li>Enviarte, si lo pides, un email para restablecer la contraseña.</li>
+      <li>Enviarte avisos del Duelo semanal. Los recordatorios diarios de práctica se programan en el propio iPhone. Puedes desactivar ambos en <em>Perfil → Notificaciones</em>.</li>
     </ul>
     <p>No usamos los datos para publicidad, perfiles comerciales ni decisiones automatizadas, y no los vendemos ni los cedemos a terceros.</p>
 
@@ -67,7 +69,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     </ul>
 
     <h3>5. Encargado del tratamiento</h3>
-    <p>Los datos se alojan en <strong>Supabase</strong> (Supabase, Inc., EE. UU.), que actúa como encargado del tratamiento con un acuerdo de tratamiento de datos (DPA). Región del servidor: <strong>{region.es}</strong>. Si hubiera transferencias fuera del Espacio Económico Europeo, se amparan en las cláusulas contractuales tipo de la Comisión Europea incluidas en el DPA de Supabase. La comunicación entre la app y el servidor va siempre cifrada (HTTPS). Los emails para restablecer la contraseña se envían a través de <strong>Resend</strong>.</p>
+    <p>Los datos se alojan en <strong>Supabase</strong> (Supabase, Inc., EE. UU.), que actúa como encargado del tratamiento con un acuerdo de tratamiento de datos (DPA). Región del servidor: <strong>{region.es}</strong>. Si hubiera transferencias fuera del Espacio Económico Europeo, se amparan en las cláusulas contractuales tipo de la Comisión Europea incluidas en el DPA de Supabase. La comunicación entre la app y el servidor va siempre cifrada (HTTPS). Los emails para restablecer la contraseña se envían a través de <strong>Resend</strong>. Los avisos del Duelo se envían mediante el servicio de notificaciones push de <strong>Apple</strong> (APNs), que recibe el token y el texto del aviso, que puede incluir tu nombre visible y tu XP.</p>
 
     <h3>6. Micrófono, reconocimiento de voz y texto a voz</h3>
     <ul>
@@ -78,7 +80,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     </ul>
 
     <h3>7. Cuánto tiempo los conservamos</h3>
-    <p>Mientras tu cuenta exista. Si la eliminas, se borran de forma inmediata tu cuenta y todo tu progreso. Si el proveedor conserva copias de seguridad automáticas, los datos borrados desaparecen de ellas cuando se sustituyen, según los plazos de retención de Supabase. Los datos guardados en caché en tu dispositivo se borran al cerrar sesión, al eliminar la cuenta o al desinstalar la app.</p>
+    <p>Mientras tu cuenta exista. Si la eliminas, se borran de forma inmediata tu cuenta y todo tu progreso. Si el proveedor conserva copias de seguridad automáticas, los datos borrados desaparecen de ellas cuando se sustituyen, según los plazos de retención de Supabase. Los datos guardados en caché en tu dispositivo se borran al eliminar la cuenta o al desinstalar la app. El token de notificaciones se borra de nuestro servidor al cerrar sesión, al desactivar las notificaciones o al eliminar la cuenta.</p>
 
     <h3>8. Tus derechos y cómo eliminar tu cuenta</h3>
     <p>Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a <a href={`mailto:${email}`}>{email}</a>.</p>
@@ -117,6 +119,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
         <tr><td>Nutzer-ID</td><td>Zufällige interne Kennung (UUID)</td><td>Wird automatisch erzeugt.</td></tr>
         <tr><td>Anzeigename</td><td>Der Name, den dein Partner im Duell sieht</td><td>Administrator oder Nutzer.</td></tr>
         <tr><td>Lernfortschritt</td><td>XP, Streak, abgeschlossene Lektionen, Tagesziel, Herzen, Edelsteine, Fehler zum Wiederholen, Ergebnisse des Einstufungstests, Paar-Gruppe</td><td>Entsteht bei der Nutzung der App.</td></tr>
+        <tr><td>Benachrichtigungsdaten</td><td>Apple-Benachrichtigungstoken und Gerätekennung</td><td>Werden bei der Nutzung der App erfasst, wenn <em>Profil → Benachrichtigungen</em> aktiviert ist.</td></tr>
       </table>
     </div>
     <p><strong>Wir verarbeiten nicht</strong>: Standort, Kontakte, Fotos, Zahlungsdaten, Werbe-IDs oder Nutzungsdaten zu Analysezwecken. Sprachaufnahmen werden ebenfalls nicht gespeichert (siehe Abschnitt 6).</p>
@@ -127,6 +130,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
       <li>Um deinen Fortschritt zu speichern und zwischen Geräten zu synchronisieren (auch offline).</li>
       <li>Um deinem Partner im Duell deinen Anzeigenamen, deinen Streak, deine XP und deine aktuelle Einheit zu zeigen, und dir seine.</li>
       <li>Um dir auf Wunsch eine E-Mail zum Zurücksetzen des Passworts zu schicken.</li>
+      <li>Um dir Hinweise zum wöchentlichen Duell zu senden. Die täglichen Übungserinnerungen werden direkt auf dem iPhone geplant. Beides kannst du unter <em>Profil → Benachrichtigungen</em> deaktivieren.</li>
     </ul>
     <p>Wir nutzen die Daten nicht für Werbung, kommerzielle Profile oder automatisierte Entscheidungen und verkaufen oder übermitteln sie nicht an Dritte.</p>
 
@@ -137,7 +141,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     </ul>
 
     <h3>5. Auftragsverarbeiter</h3>
-    <p>Die Daten werden bei <strong>Supabase</strong> (Supabase, Inc., USA) gespeichert, das als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (DPA) tätig ist. Serverregion: <strong>{region.de}</strong>. Sollten Daten außerhalb des Europäischen Wirtschaftsraums übermittelt werden, geschieht dies auf Grundlage der EU-Standardvertragsklauseln im DPA von Supabase. Die Verbindung zwischen App und Server ist immer verschlüsselt (HTTPS). E-Mails zum Zurücksetzen des Passworts werden über <strong>Resend</strong> versendet.</p>
+    <p>Die Daten werden bei <strong>Supabase</strong> (Supabase, Inc., USA) gespeichert, das als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (DPA) tätig ist. Serverregion: <strong>{region.de}</strong>. Sollten Daten außerhalb des Europäischen Wirtschaftsraums übermittelt werden, geschieht dies auf Grundlage der EU-Standardvertragsklauseln im DPA von Supabase. Die Verbindung zwischen App und Server ist immer verschlüsselt (HTTPS). E-Mails zum Zurücksetzen des Passworts werden über <strong>Resend</strong> versendet. Die Hinweise zum Duell werden über den Push-Dienst von <strong>Apple</strong> (APNs) gesendet, der das Token und den Text des Hinweises erhält. Dieser kann deinen Anzeigenamen und deine XP enthalten.</p>
 
     <h3>6. Mikrofon, Spracherkennung und Sprachausgabe</h3>
     <ul>
@@ -148,7 +152,7 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     </ul>
 
     <h3>7. Speicherdauer</h3>
-    <p>So lange dein Konto besteht. Wenn du es löschst, werden dein Konto und dein gesamter Fortschritt sofort gelöscht. Falls der Anbieter automatische Backups aufbewahrt, verschwinden gelöschte Daten daraus, sobald diese ersetzt werden, gemäß den Aufbewahrungsfristen von Supabase. Im Cache deines Geräts gespeicherte Daten werden beim Abmelden, beim Löschen des Kontos oder beim Deinstallieren der App entfernt.</p>
+    <p>So lange dein Konto besteht. Wenn du es löschst, werden dein Konto und dein gesamter Fortschritt sofort gelöscht. Falls der Anbieter automatische Backups aufbewahrt, verschwinden gelöschte Daten daraus, sobald diese ersetzt werden, gemäß den Aufbewahrungsfristen von Supabase. Im Cache deines Geräts gespeicherte Daten werden beim Löschen des Kontos oder beim Deinstallieren der App entfernt. Das Benachrichtigungstoken wird beim Abmelden, beim Deaktivieren der Benachrichtigungen oder beim Löschen des Kontos von unserem Server gelöscht.</p>
 
     <h3>8. Deine Rechte und Löschung des Kontos</h3>
     <p>Du kannst jederzeit deine Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch geltend machen: <a href={`mailto:${email}`}>{email}</a>.</p>
@@ -173,9 +177,9 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     <ul>
       <li><strong>Controller:</strong> {controller}, <a href={`mailto:${email}`}>{email}</a>.</li>
       <li><strong>Private app:</strong> there is no public sign-up. The administrator creates every account. No ads, no in-app purchases, no analytics, no tracking.</li>
-      <li><strong>Data:</strong> account email, hashed password, user ID, display name and learning progress (XP, streak, lessons, daily goal, hearts, gems, mistakes to review, level-test results, couple group). Used only to provide the service and the weekly couple "Duel". Never sold or shared.</li>
+      <li><strong>Data:</strong> account email, hashed password, user ID, display name and learning progress (XP, streak, lessons, daily goal, hearts, gems, mistakes to review, level-test results, couple group) and, if notifications are on, an Apple push token and device identifier. Used only to provide the service and the weekly couple "Duel". Never sold or shared.</li>
       <li><strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)) and legitimate interest in basic security (Art. 6(1)(f)).</li>
-      <li><strong>Processors:</strong> Supabase, Inc., under a DPA, server region {region.en}; password-reset emails are sent through Resend. All traffic uses HTTPS.</li>
+      <li><strong>Processors:</strong> Supabase, Inc., under a DPA, server region {region.en}; password-reset emails are sent through Resend. Duel alerts are sent through Apple's push service (APNs), which receives the token and the alert text (it may include your display name and XP). All traffic uses HTTPS.</li>
       <li><strong>Microphone and speech:</strong> optional, only for speaking exercises ("Can't speak now" skips them). Speech recognition is performed by Apple's system speech recognition service. The app only receives the recognized text, compares it on the device and discards it. No audio or transcripts are stored or sent to our servers. Text-to-speech uses on-device system voices.</li>
       <li><strong>Retention:</strong> while the account exists. Deleted immediately when the account is deleted; any provider backups are replaced according to Supabase's retention periods.</li>
       <li><strong>Your rights and account deletion:</strong> access, rectification, erasure, restriction, portability and objection by email. You can delete your account in the app: <em>Profile → Delete account</em>.</li>
