@@ -3,12 +3,11 @@ import AppDocument from '../../../layouts/AppDocument.astro';
 import duellumIcon from '../../../assets/apps/duellum.png';
 import { appOwner } from '../../../data/apps';
 
-// Privacy policy of the Duellum iOS app, linked from App Store Connect.
+// Privacy policy of the Duellum app (iOS and Android), linked from both stores.
 // Source of truth for the text: duellum/docs/release/privacidad.html; keep both in sync.
-const updated = '04/12/2026';
+const updated = '25/12/2026';
 const controller = appOwner.name;
 const email = appOwner.email;
-const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en: 'eu-west-1 (Ireland, EU)' };
 ---
 
 <AppDocument
@@ -22,169 +21,232 @@ const region = { es: 'eu-west-1 (Irlanda, UE)', de: 'eu-west-1 (Irland, EU)', en
     { href: '#es', label: 'Español', hreflang: 'es' },
     { href: '#de', label: 'Deutsch', hreflang: 'de' },
     { href: '#en', label: 'English', hreflang: 'en' },
+    { href: '/apps/duellum/terms/', label: 'Condiciones / Bedingungen / Terms' },
+    { href: '/apps/duellum/delete-account/', label: 'Eliminar cuenta / Konto löschen / Delete account' },
     { href: '/apps/duellum/support/', label: 'Soporte / Support' },
   ]}
   updated={updated}
   owner={controller}
 >
   <section id="es" lang="es">
-    <h2>Política de privacidad (español)</h2>
+  <h2>Política de privacidad (español)</h2>
 
-    <p>Duellum es una app privada para aprender idiomas en pareja. No tiene registro abierto: solo pueden entrar las cuentas que crea el administrador. No muestra anuncios, no tiene compras dentro de la app, no usa herramientas de analítica y no hace seguimiento (<i>tracking</i>) de ningún tipo.</p>
+  <p>Duellum es una app gratuita para aprender alemán o español (niveles A1 a B1) en iPhone y Android, sola o en un grupo privado. No muestra anuncios, no tiene compras dentro de la app, no usa herramientas de analítica y no hace seguimiento (tracking) de ningún tipo.</p>
 
-    <h3>1. Responsable del tratamiento</h3>
-    <div class="box">
-      <strong>{controller}</strong><br />
-      Email: <a href={`mailto:${email}`}>{email}</a>
-    </div>
+  <h3>1. Responsable del tratamiento</h3>
+  <div class="box">
+    {controller}<br />
+    Email: <a href={`mailto:${email}`}>{email}</a>
+  </div>
 
-    <h3>2. Qué datos tratamos</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Dato</th><th>Ejemplo</th><th>Origen</th></tr>
-        <tr><td>Email de la cuenta</td><td>nombre@ejemplo.com</td><td>Lo introduce el administrador al crear la cuenta.</td></tr>
-        <tr><td>Contraseña</td><td>Se guarda solo cifrada (hash); nadie puede leerla.</td><td>Administrador / usuario al restablecerla.</td></tr>
-        <tr><td>ID de usuario</td><td>Identificador interno aleatorio (UUID)</td><td>Se genera automáticamente.</td></tr>
-        <tr><td>Nombre visible</td><td>El nombre que ve tu pareja en el Duelo</td><td>Administrador o usuario.</td></tr>
-        <tr><td>Progreso de aprendizaje</td><td>XP, racha, lecciones completadas, objetivo diario, corazones, gemas, errores para repasar, resultados del test de nivel, grupo de pareja</td><td>Se genera al usar la app.</td></tr>
-        <tr><td>Datos de notificaciones</td><td>Token de notificaciones de Apple e identificador del dispositivo</td><td>Se registran al usar la app con <em>Perfil → Notificaciones</em> activado.</td></tr>
-      </table>
-    </div>
-    <p><strong>No tratamos</strong>: ubicación, contactos, fotos, datos de pago, identificadores publicitarios ni datos de uso con fines de analítica. Tampoco guardamos grabaciones de voz (ver apartado 6).</p>
+  <h3>2. Qué datos tratamos</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Dato</th><th>Detalle</th><th>Origen</th></tr>
+    <tr><td>Email de la cuenta</td><td>Para iniciar sesión y enviarte códigos</td><td>Lo escribes al registrarte o lo recibimos de Google o Apple.</td></tr>
+    <tr><td>Contraseña</td><td>Se guarda solo cifrada (hash); nadie puede leerla</td><td>La eliges tú si te registras con email.</td></tr>
+    <tr><td>Datos de Google o Apple</td><td>Email, nombre e identificador. Google puede incluir tu foto de perfil en los metadatos de la cuenta; la app no la usa</td><td>Solo si inicias sesión con Google (iPhone y Android) o con Apple (solo iPhone).</td></tr>
+    <tr><td>ID de usuario</td><td>Identificador interno aleatorio (UUID)</td><td>Se genera automáticamente.</td></tr>
+    <tr><td>Nombre visible</td><td>El nombre que ven las personas de tu grupo</td><td>Lo eliges tú.</td></tr>
+    <tr><td>Progreso de aprendizaje</td><td>Curso, XP, racha, lecciones y unidad, objetivo diario, corazones, gemas, errores para repasar y test de nivel</td><td>Se genera al usar la app.</td></tr>
+    <tr><td>Grupo y juego</td><td>Grupo y su nombre, retos, penalizaciones y apodos (de una lista cerrada)</td><td>Se genera al usar los grupos.</td></tr>
+    <tr><td>Denuncias y bloqueos</td><td>Ver el apartado 5</td><td>Al usar las funciones de moderación.</td></tr>
+    <tr><td>Aceptación de las condiciones</td><td>Fecha y versión aceptada</td><td>Al aceptar las condiciones de uso.</td></tr>
+    <tr><td>Datos de notificaciones</td><td>Token de notificaciones de Apple o de Google (Firebase) e identificador del dispositivo</td><td>Solo si activas las notificaciones.</td></tr>
+  </table></div>
+  <p>No tratamos: ubicación, contactos, datos de pago, identificadores publicitarios ni datos de uso con fines de analítica. Tampoco accedemos a tus fotos ni guardamos grabaciones de voz (ver apartado 8).</p>
 
-    <h3>3. Para qué los usamos</h3>
-    <ul>
-      <li>Permitirte iniciar sesión y mantener tu cuenta.</li>
-      <li>Guardar y sincronizar tu progreso entre dispositivos (y conservarlo sin conexión).</li>
-      <li>Mostrar a tu pareja, dentro del Duelo, tu nombre visible, tu racha, tu XP y tu unidad actual, y a ti los suyos.</li>
-      <li>Enviarte, si lo pides, un email para restablecer la contraseña.</li>
-      <li>Enviarte avisos del Duelo semanal. Los recordatorios diarios de práctica se programan en el propio iPhone. Puedes desactivar ambos en <em>Perfil → Notificaciones</em>.</li>
-    </ul>
-    <p>No usamos los datos para publicidad, perfiles comerciales ni decisiones automatizadas, y no los vendemos ni los cedemos a terceros.</p>
+  <h3>3. Para qué los usamos</h3>
+  <ul>
+    <li>Crear tu cuenta, permitirte iniciar sesión y mantenerla.</li>
+    <li>Guardar y sincronizar tu progreso entre dispositivos (y conservarlo sin conexión).</li>
+    <li>Hacer funcionar los grupos: el Duelo semanal, los retos y las penalizaciones.</li>
+    <li>Enviarte por email el código para confirmar tu cuenta o para restablecer la contraseña.</li>
+    <li>Enviarte avisos del Duelo y de los retos. Los recordatorios diarios de práctica se programan en tu propio dispositivo. Puedes desactivarlos en Perfil → Notificaciones.</li>
+    <li>Moderar la app: revisar denuncias, aplicar bloqueos y hacer cumplir las condiciones de uso.</li>
+  </ul>
+  <p>No usamos los datos para publicidad, perfiles comerciales ni decisiones automatizadas, y no los vendemos.</p>
 
-    <h3>4. Base legal (RGPD)</h3>
-    <ul>
-      <li><strong>Ejecución del contrato</strong> (art. 6.1.b RGPD): prestar el servicio que pides al usar la app (cuenta, progreso, Duelo).</li>
-      <li><strong>Interés legítimo</strong> (art. 6.1.f RGPD): la seguridad básica del servicio (por ejemplo, registros técnicos del proveedor para evitar abusos).</li>
-    </ul>
+  <h3>4. Quién ve tus datos</h3>
+  <p>Los grupos son privados: solo se entra con un código de invitación y tienen como máximo 10 personas. Quien tenga el código puede unirse, así que compártelo solo con quien quieras. Las personas de tu grupo ven tu nombre visible, tu racha, tu XP, tu unidad y progreso, tus retos y penalizaciones y tu apodo. No ven tu email. Si no estás en un grupo, ninguna otra persona usuaria ve estos datos.</p>
 
-    <h3>5. Encargado del tratamiento</h3>
-    <p>Los datos se alojan en <strong>Supabase</strong> (Supabase, Inc., EE. UU.), que actúa como encargado del tratamiento con un acuerdo de tratamiento de datos (DPA). Región del servidor: <strong>{region.es}</strong>. Si hubiera transferencias fuera del Espacio Económico Europeo, se amparan en las cláusulas contractuales tipo de la Comisión Europea incluidas en el DPA de Supabase. La comunicación entre la app y el servidor va siempre cifrada (HTTPS). Los emails para restablecer la contraseña se envían a través de <strong>Resend</strong>. Los avisos del Duelo se envían mediante el servicio de notificaciones push de <strong>Apple</strong> (APNs), que recibe el token y el texto del aviso, que puede incluir tu nombre visible y tu XP.</p>
+  <h3>5. Denuncias y bloqueos</h3>
+  <ul>
+    <li>Puedes denunciar a una persona de tu grupo eligiendo un motivo y, si quieres, añadiendo un texto de hasta 500 caracteres. Guardamos quién denuncia, a quién, el nombre visible de la persona denunciada, el nombre del grupo, el motivo, el texto y la fecha, y recibimos un aviso por email.</li>
+    <li>La persona denunciada no sabe quién la ha denunciado.</li>
+    <li>Si bloqueas a alguien, guardamos el bloqueo y el nombre visible de la persona bloqueada, para mostrarlo en tu lista y para que no volváis a coincidir en un grupo.</li>
+    <li>También puedes salir del grupo, y quien lo administra puede expulsar a otras personas.</li>
+  </ul>
 
-    <h3>6. Micrófono, reconocimiento de voz y texto a voz</h3>
-    <ul>
-      <li>El micrófono solo se usa en los ejercicios de hablar, y solo si das permiso. Es opcional: con el botón <em>"No puedo hablar ahora"</em> puedes saltar esos ejercicios.</li>
-      <li>El reconocimiento de voz lo hace el <strong>servicio de reconocimiento de voz del sistema de Apple</strong> (iOS). Según la configuración del dispositivo, puede hacerse en el propio iPhone o en los servidores de Apple, con la <a href="https://www.apple.com/legal/privacy/" rel="noopener">política de privacidad de Apple</a>.</li>
-      <li>La app solo recibe el texto reconocido, lo compara con la frase del ejercicio en el dispositivo y lo descarta. <strong>Duellum no guarda ni envía grabaciones de voz ni transcripciones</strong> a sus servidores.</li>
-      <li>La lectura en voz alta (texto a voz) usa las voces del sistema y se hace en el dispositivo.</li>
-    </ul>
+  <h3>6. Base legal (RGPD)</h3>
+  <ul>
+    <li>Ejecución del contrato (art. 6.1.b RGPD): prestar el servicio que pides al usar la app (cuenta, progreso, grupos, Duelo, retos, notificaciones que actives).</li>
+    <li>Interés legítimo (art. 6.1.f RGPD): la moderación (denuncias, bloqueos y expulsiones) para proteger a las personas usuarias y hacer cumplir las condiciones; poder acreditar que las aceptaste; y la seguridad básica del servicio (por ejemplo, registros técnicos del proveedor para evitar abusos). Puedes oponerte a estos tratamientos por motivos relacionados con tu situación particular.</li>
+  </ul>
 
-    <h3>7. Cuánto tiempo los conservamos</h3>
-    <p>Mientras tu cuenta exista. Si la eliminas, se borran de forma inmediata tu cuenta y todo tu progreso. Si el proveedor conserva copias de seguridad automáticas, los datos borrados desaparecen de ellas cuando se sustituyen, según los plazos de retención de Supabase. Los datos guardados en caché en tu dispositivo se borran al eliminar la cuenta o al desinstalar la app. El token de notificaciones se borra de nuestro servidor al cerrar sesión, al desactivar las notificaciones o al eliminar la cuenta.</p>
+  <h3>7. Proveedores y transferencias internacionales</h3>
+  <ul>
+    <li>Supabase (Supabase, Inc., EE. UU.): aloja las cuentas y los datos como encargado del tratamiento, con un acuerdo de tratamiento de datos (DPA). Región del servidor: eu-west-1 (Irlanda, UE).</li>
+    <li>Resend: envía los emails con los códigos de alta y de contraseña, y el aviso de las denuncias que recibimos.</li>
+    <li>Apple: inicio de sesión con Apple, notificaciones push en iPhone (APNs) y reconocimiento de voz en iOS.</li>
+    <li>Google: inicio de sesión con Google, notificaciones push en Android (Firebase Cloud Messaging) y, normalmente, el reconocimiento de voz en Android.</li>
+  </ul>
+  <p>Los servicios de notificaciones reciben el token del dispositivo y el texto del aviso, que puede incluir nombres visibles y XP. Algunos de estos proveedores son o pertenecen a empresas de EE. UU., por lo que ciertos datos pueden tratarse fuera del Espacio Económico Europeo. En ese caso la transferencia se ampara en las garantías previstas por el RGPD que aplique cada proveedor, como una decisión de adecuación (por ejemplo, el Marco de Privacidad de Datos UE-EE. UU.) o las cláusulas contractuales tipo de la Comisión Europea. Cuando usas los servicios de Apple o Google, estos pueden tratar datos además según sus propias políticas de privacidad.</p>
+  <p>La comunicación entre la app y nuestro servidor va siempre cifrada (HTTPS).</p>
 
-    <h3>8. Tus derechos y cómo eliminar tu cuenta</h3>
-    <p>Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a <a href={`mailto:${email}`}>{email}</a>.</p>
-    <div class="box">
-      <strong>Eliminar la cuenta desde la app:</strong> <em>Perfil → Eliminar cuenta</em> y confirmar. Se borran tu cuenta, tu progreso y tu pertenencia al Duelo. No hace falta escribir a nadie.
-    </div>
-    <p>También puedes reclamar ante la autoridad de control: en España la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>; en Alemania, la autoridad de protección de datos de tu estado federado.</p>
+  <h3>8. Micrófono, reconocimiento de voz y texto a voz</h3>
+  <ul>
+    <li>El micrófono solo se usa en los ejercicios de hablar, y solo si das permiso. Es opcional: con el botón "No puedo hablar ahora" puedes saltar esos ejercicios.</li>
+    <li>En iPhone, el reconocimiento de voz lo hace el servicio de Apple (<a href="https://www.apple.com/legal/privacy/" rel="noopener">https://www.apple.com/legal/privacy/</a>).</li>
+    <li>En Android lo hace el servicio de reconocimiento de voz del dispositivo, normalmente de Google (<a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>).</li>
+    <li>Según el dispositivo y su configuración, la voz puede procesarse en el propio dispositivo o en los servidores de ese proveedor.</li>
+    <li>La app solo recibe el texto reconocido, lo compara con la frase del ejercicio en el dispositivo y lo descarta. Duellum no guarda grabaciones de voz ni transcripciones.</li>
+    <li>La lectura en voz alta (texto a voz) usa las voces del sistema de tu dispositivo.</li>
+  </ul>
 
-    <h3>9. Menores</h3>
-    <p>Duellum no está dirigida a menores de 16 años y no crea cuentas para ellos a sabiendas. Las cuentas solo las crea el administrador, para personas adultas concretas. Si crees que se ha creado una cuenta de un menor, escríbenos y la eliminaremos.</p>
+  <h3>9. Cuánto tiempo los conservamos</h3>
+  <ul>
+    <li>Los datos de la cuenta y el progreso, mientras tu cuenta exista. Si la eliminas, se borran de forma inmediata.</li>
+    <li>Las denuncias que hayas hecho se conservan sin tu identificador. Las denuncias sobre ti se eliminan al borrar tu cuenta. La copia del aviso que recibimos por email no se borra automáticamente.</li>
+    <li>El token de notificaciones se borra de nuestro servidor al cerrar sesión, al desactivar las notificaciones o al eliminar la cuenta.</li>
+    <li>Los datos guardados en tu dispositivo se borran al eliminar la cuenta o al desinstalar la app.</li>
+    <li>Si el proveedor conserva copias de seguridad automáticas, los datos borrados desaparecen de ellas cuando se sustituyen, según los plazos de retención de Supabase.</li>
+  </ul>
 
-    <h3>10. Cambios</h3>
-    <p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, te avisaremos dentro de la app.</p>
+  <h3>10. Tus derechos y cómo eliminar tu cuenta</h3>
+  <p>Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a <a href={`mailto:${email}`}>{email}</a>.</p>
+  <div class="box">
+    Eliminar la cuenta desde la app: Perfil → Eliminar cuenta y confirmar. El borrado es inmediato y, si usas Apple, se revoca además el acceso de Duellum a tu cuenta de Apple.
+  </div>
+  <p>Si ya no tienes la app, pide el borrado por email desde el correo de tu cuenta. Más información: <a href="/apps/duellum/delete-account/">https://almogon.com/apps/duellum/delete-account/</a></p>
+  <p>También puedes reclamar ante la autoridad de control: en España la Agencia Española de Protección de Datos (https://www.aepd.es); en Alemania, la autoridad de protección de datos de tu estado federado; o la de tu país de residencia.</p>
 
-    <h3 id="contacto">11. Contacto</h3>
-    <p>Para cualquier duda sobre privacidad o soporte: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <h3>11. Menores</h3>
+  <p>Duellum es para personas de 16 años o más y no está dirigida a menores de esa edad. Al registrarte confirmas que la cumples. Si crees que una persona menor de 16 años tiene una cuenta, escríbenos y la eliminaremos.</p>
+
+  <h3>12. Cambios</h3>
+  <p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, te avisaremos dentro de la app.</p>
+
+  <h3 id="contacto">13. Contacto</h3>
+  <p>Para cualquier duda sobre privacidad o soporte: <a href={`mailto:${email}`}>{email}</a>.</p>
   </section>
 
   <section id="de" lang="de">
-    <h2>Datenschutzerklärung (Deutsch)</h2>
+  <h2>Datenschutzerklärung (Deutsch)</h2>
 
-    <p>Duellum ist eine private App, mit der ein Paar gemeinsam Sprachen lernt. Es gibt keine offene Registrierung: Nur vom Administrator angelegte Konten können sich anmelden. Die App zeigt keine Werbung, hat keine In-App-Käufe, nutzt keine Analyse-Tools und betreibt keinerlei Tracking.</p>
+  <p>Duellum ist eine kostenlose App zum Deutsch- oder Spanischlernen (Niveau A1 bis B1) für iPhone und Android, allein oder in einer privaten Gruppe. Die App zeigt keine Werbung, hat keine In-App-Käufe, nutzt keine Analyse-Tools und betreibt keinerlei Tracking.</p>
 
-    <h3>1. Verantwortlicher</h3>
-    <div class="box">
-      <strong>{controller}</strong><br />
-      E-Mail: <a href={`mailto:${email}`}>{email}</a>
-    </div>
+  <h3>1. Verantwortlicher</h3>
+  <div class="box">
+    {controller}<br />
+    E-Mail: <a href={`mailto:${email}`}>{email}</a>
+  </div>
 
-    <h3>2. Welche Daten wir verarbeiten</h3>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Daten</th><th>Beispiel</th><th>Herkunft</th></tr>
-        <tr><td>E-Mail-Adresse des Kontos</td><td>name@beispiel.de</td><td>Wird vom Administrator beim Anlegen des Kontos eingetragen.</td></tr>
-        <tr><td>Passwort</td><td>Wird nur verschlüsselt (Hash) gespeichert; niemand kann es lesen.</td><td>Administrator / Nutzer beim Zurücksetzen.</td></tr>
-        <tr><td>Nutzer-ID</td><td>Zufällige interne Kennung (UUID)</td><td>Wird automatisch erzeugt.</td></tr>
-        <tr><td>Anzeigename</td><td>Der Name, den dein Partner im Duell sieht</td><td>Administrator oder Nutzer.</td></tr>
-        <tr><td>Lernfortschritt</td><td>XP, Streak, abgeschlossene Lektionen, Tagesziel, Herzen, Edelsteine, Fehler zum Wiederholen, Ergebnisse des Einstufungstests, Paar-Gruppe</td><td>Entsteht bei der Nutzung der App.</td></tr>
-        <tr><td>Benachrichtigungsdaten</td><td>Apple-Benachrichtigungstoken und Gerätekennung</td><td>Werden bei der Nutzung der App erfasst, wenn <em>Profil → Benachrichtigungen</em> aktiviert ist.</td></tr>
-      </table>
-    </div>
-    <p><strong>Wir verarbeiten nicht</strong>: Standort, Kontakte, Fotos, Zahlungsdaten, Werbe-IDs oder Nutzungsdaten zu Analysezwecken. Sprachaufnahmen werden ebenfalls nicht gespeichert (siehe Abschnitt 6).</p>
+  <h3>2. Welche Daten wir verarbeiten</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Daten</th><th>Details</th><th>Herkunft</th></tr>
+    <tr><td>E-Mail-Adresse des Kontos</td><td>Zum Anmelden und um dir Codes zu schicken</td><td>Du gibst sie bei der Registrierung ein oder wir erhalten sie von Google oder Apple.</td></tr>
+    <tr><td>Passwort</td><td>Wird nur verschlüsselt (Hash) gespeichert; niemand kann es lesen</td><td>Du wählst es, wenn du dich mit E-Mail registrierst.</td></tr>
+    <tr><td>Daten von Google oder Apple</td><td>E-Mail-Adresse, Name und Kennung. Google kann dein Profilbild in den Kontometadaten mitliefern; die App nutzt es nicht</td><td>Nur wenn du dich mit Google (iPhone und Android) oder mit Apple (nur iPhone) anmeldest.</td></tr>
+    <tr><td>Nutzer-ID</td><td>Zufällige interne Kennung (UUID)</td><td>Wird automatisch erzeugt.</td></tr>
+    <tr><td>Anzeigename</td><td>Der Name, den die Personen in deiner Gruppe sehen</td><td>Du wählst ihn.</td></tr>
+    <tr><td>Lernfortschritt</td><td>Kurs, XP, Streak, Lektionen und Einheit, Tagesziel, Herzen, Edelsteine, Fehler zum Wiederholen und Einstufungstest</td><td>Entsteht bei der Nutzung der App.</td></tr>
+    <tr><td>Gruppe und Spiel</td><td>Gruppe und Gruppenname, Herausforderungen, Strafen und Spitznamen (aus einer festen Liste)</td><td>Entsteht bei der Nutzung der Gruppen.</td></tr>
+    <tr><td>Meldungen und Blockierungen</td><td>Siehe Abschnitt 5</td><td>Wenn du die Moderationsfunktionen nutzt.</td></tr>
+    <tr><td>Zustimmung zu den Bedingungen</td><td>Datum und akzeptierte Version</td><td>Wenn du die Nutzungsbedingungen akzeptierst.</td></tr>
+    <tr><td>Benachrichtigungsdaten</td><td>Benachrichtigungstoken von Apple oder Google (Firebase) und Gerätekennung</td><td>Nur wenn du Benachrichtigungen aktivierst.</td></tr>
+  </table></div>
+  <p>Wir verarbeiten nicht: Standort, Kontakte, Zahlungsdaten, Werbe-IDs oder Nutzungsdaten zu Analysezwecken. Wir greifen auch nicht auf deine Fotos zu und speichern keine Sprachaufnahmen (siehe Abschnitt 8).</p>
 
-    <h3>3. Wofür wir sie verwenden</h3>
-    <ul>
-      <li>Um dir die Anmeldung zu ermöglichen und dein Konto zu führen.</li>
-      <li>Um deinen Fortschritt zu speichern und zwischen Geräten zu synchronisieren (auch offline).</li>
-      <li>Um deinem Partner im Duell deinen Anzeigenamen, deinen Streak, deine XP und deine aktuelle Einheit zu zeigen, und dir seine.</li>
-      <li>Um dir auf Wunsch eine E-Mail zum Zurücksetzen des Passworts zu schicken.</li>
-      <li>Um dir Hinweise zum wöchentlichen Duell zu senden. Die täglichen Übungserinnerungen werden direkt auf dem iPhone geplant. Beides kannst du unter <em>Profil → Benachrichtigungen</em> deaktivieren.</li>
-    </ul>
-    <p>Wir nutzen die Daten nicht für Werbung, kommerzielle Profile oder automatisierte Entscheidungen und verkaufen oder übermitteln sie nicht an Dritte.</p>
+  <h3>3. Wofür wir sie verwenden</h3>
+  <ul>
+    <li>Um dein Konto anzulegen und zu führen und dir die Anmeldung zu ermöglichen.</li>
+    <li>Um deinen Fortschritt zu speichern und zwischen Geräten zu synchronisieren (auch offline).</li>
+    <li>Für die Gruppen: das wöchentliche Duell, die Herausforderungen und die Strafen.</li>
+    <li>Um dir per E-Mail den Code zur Bestätigung deines Kontos oder zum Zurücksetzen des Passworts zu schicken.</li>
+    <li>Um dir Hinweise zum Duell und zu Herausforderungen zu senden. Die täglichen Übungserinnerungen werden direkt auf deinem Gerät geplant. Du kannst sie unter Profil → Benachrichtigungen deaktivieren.</li>
+    <li>Für die Moderation: Meldungen prüfen, Blockierungen anwenden und die Nutzungsbedingungen durchsetzen.</li>
+  </ul>
+  <p>Wir nutzen die Daten nicht für Werbung, kommerzielle Profile oder automatisierte Entscheidungen und verkaufen sie nicht.</p>
 
-    <h3>4. Rechtsgrundlage (DSGVO)</h3>
-    <ul>
-      <li><strong>Vertragserfüllung</strong> (Art. 6 Abs. 1 lit. b DSGVO): Bereitstellung des Dienstes, den du durch die Nutzung der App anforderst (Konto, Fortschritt, Duell).</li>
-      <li><strong>Berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f DSGVO): grundlegende Sicherheit des Dienstes (z. B. technische Protokolle des Anbieters zur Missbrauchsabwehr).</li>
-    </ul>
+  <h3>4. Wer deine Daten sieht</h3>
+  <p>Gruppen sind privat: Man kommt nur mit einem Einladungscode hinein, und sie haben höchstens 10 Personen. Wer den Code hat, kann beitreten, also gib ihn nur an Personen weiter, die du dabeihaben möchtest. Die Personen in deiner Gruppe sehen deinen Anzeigenamen, deinen Streak, deine XP, deine Einheit und deinen Fortschritt, deine Herausforderungen und Strafen und deinen Spitznamen. Deine E-Mail-Adresse sehen sie nicht. Wenn du in keiner Gruppe bist, sieht keine andere nutzende Person diese Daten.</p>
 
-    <h3>5. Auftragsverarbeiter</h3>
-    <p>Die Daten werden bei <strong>Supabase</strong> (Supabase, Inc., USA) gespeichert, das als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (DPA) tätig ist. Serverregion: <strong>{region.de}</strong>. Sollten Daten außerhalb des Europäischen Wirtschaftsraums übermittelt werden, geschieht dies auf Grundlage der EU-Standardvertragsklauseln im DPA von Supabase. Die Verbindung zwischen App und Server ist immer verschlüsselt (HTTPS). E-Mails zum Zurücksetzen des Passworts werden über <strong>Resend</strong> versendet. Die Hinweise zum Duell werden über den Push-Dienst von <strong>Apple</strong> (APNs) gesendet, der das Token und den Text des Hinweises erhält. Dieser kann deinen Anzeigenamen und deine XP enthalten.</p>
+  <h3>5. Meldungen und Blockierungen</h3>
+  <ul>
+    <li>Du kannst eine Person aus deiner Gruppe melden, indem du einen Grund wählst und, wenn du möchtest, einen Text mit bis zu 500 Zeichen ergänzt. Wir speichern, wer wen meldet, den Anzeigenamen der gemeldeten Person, den Gruppennamen, den Grund, den Text und das Datum, und erhalten einen Hinweis per E-Mail.</li>
+    <li>Die gemeldete Person erfährt nicht, wer sie gemeldet hat.</li>
+    <li>Wenn du jemanden blockierst, speichern wir die Blockierung und den Anzeigenamen der blockierten Person, um ihn in deiner Liste zu zeigen und damit ihr nicht wieder in derselben Gruppe seid.</li>
+    <li>Du kannst außerdem die Gruppe verlassen, und wer sie verwaltet, kann andere Personen entfernen.</li>
+  </ul>
 
-    <h3>6. Mikrofon, Spracherkennung und Sprachausgabe</h3>
-    <ul>
-      <li>Das Mikrofon wird nur bei den Sprechübungen genutzt und nur, wenn du es erlaubst. Es ist optional: Mit <em>„Ich kann gerade nicht sprechen“</em> überspringst du diese Übungen.</li>
-      <li>Die Spracherkennung übernimmt der <strong>Spracherkennungsdienst des Apple-Betriebssystems</strong> (iOS). Je nach Geräteeinstellung erfolgt sie auf dem iPhone selbst oder auf Servern von Apple, gemäß der <a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzrichtlinie von Apple</a>.</li>
-      <li>Die App erhält nur den erkannten Text, vergleicht ihn auf dem Gerät mit dem Satz der Übung und verwirft ihn. <strong>Duellum speichert keine Sprachaufnahmen oder Transkripte und sendet sie nicht an seine Server.</strong></li>
-      <li>Das Vorlesen (Sprachausgabe) nutzt die Systemstimmen und erfolgt auf dem Gerät.</li>
-    </ul>
+  <h3>6. Rechtsgrundlage (DSGVO)</h3>
+  <ul>
+    <li>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO): Bereitstellung des Dienstes, den du durch die Nutzung der App anforderst (Konto, Fortschritt, Gruppen, Duell, Herausforderungen, von dir aktivierte Benachrichtigungen).</li>
+    <li>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO): die Moderation (Meldungen, Blockierungen und Entfernungen), um die Nutzenden zu schützen und die Bedingungen durchzusetzen; der Nachweis, dass du sie akzeptiert hast; und die grundlegende Sicherheit des Dienstes (z. B. technische Protokolle des Anbieters zur Missbrauchsabwehr). Du kannst diesen Verarbeitungen aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben.</li>
+  </ul>
 
-    <h3>7. Speicherdauer</h3>
-    <p>So lange dein Konto besteht. Wenn du es löschst, werden dein Konto und dein gesamter Fortschritt sofort gelöscht. Falls der Anbieter automatische Backups aufbewahrt, verschwinden gelöschte Daten daraus, sobald diese ersetzt werden, gemäß den Aufbewahrungsfristen von Supabase. Im Cache deines Geräts gespeicherte Daten werden beim Löschen des Kontos oder beim Deinstallieren der App entfernt. Das Benachrichtigungstoken wird beim Abmelden, beim Deaktivieren der Benachrichtigungen oder beim Löschen des Kontos von unserem Server gelöscht.</p>
+  <h3>7. Anbieter und internationale Übermittlungen</h3>
+  <ul>
+    <li>Supabase (Supabase, Inc., USA): speichert Konten und Daten als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (DPA). Serverregion: eu-west-1 (Irland, EU).</li>
+    <li>Resend: versendet die E-Mails mit den Codes für Registrierung und Passwort sowie den Hinweis auf Meldungen, den wir erhalten.</li>
+    <li>Apple: Anmeldung mit Apple, Push-Benachrichtigungen auf dem iPhone (APNs) und Spracherkennung unter iOS.</li>
+    <li>Google: Anmeldung mit Google, Push-Benachrichtigungen unter Android (Firebase Cloud Messaging) und in der Regel die Spracherkennung unter Android.</li>
+  </ul>
+  <p>Die Benachrichtigungsdienste erhalten das Gerätetoken und den Text des Hinweises, der Anzeigenamen und XP enthalten kann. Einige dieser Anbieter sind US-Unternehmen oder gehören zu solchen, sodass bestimmte Daten außerhalb des Europäischen Wirtschaftsraums verarbeitet werden können. In diesem Fall stützt sich die Übermittlung auf die von der DSGVO vorgesehenen Garantien, die der jeweilige Anbieter anwendet, etwa einen Angemessenheitsbeschluss (zum Beispiel das EU-US Data Privacy Framework) oder die Standardvertragsklauseln der Europäischen Kommission. Wenn du Dienste von Apple oder Google nutzt, können diese Daten zusätzlich nach ihren eigenen Datenschutzrichtlinien verarbeiten.</p>
+  <p>Die Verbindung zwischen der App und unserem Server ist immer verschlüsselt (HTTPS).</p>
 
-    <h3>8. Deine Rechte und Löschung des Kontos</h3>
-    <p>Du kannst jederzeit deine Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch geltend machen: <a href={`mailto:${email}`}>{email}</a>.</p>
-    <div class="box">
-      <strong>Konto in der App löschen:</strong> <em>Profil → Konto löschen</em> und bestätigen. Dein Konto, dein Fortschritt und deine Duell-Mitgliedschaft werden gelöscht. Du musst niemandem schreiben.
-    </div>
-    <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, in Deutschland bei der Behörde deines Bundeslandes, in Spanien bei der <a href="https://www.aepd.es" rel="noopener">AEPD</a>.</p>
+  <h3>8. Mikrofon, Spracherkennung und Sprachausgabe</h3>
+  <ul>
+    <li>Das Mikrofon wird nur bei den Sprechübungen genutzt und nur, wenn du es erlaubst. Es ist optional: Mit „Ich kann gerade nicht sprechen“ überspringst du diese Übungen.</li>
+    <li>Auf dem iPhone übernimmt die Spracherkennung der Dienst von Apple (<a href="https://www.apple.com/de/legal/privacy/" rel="noopener">https://www.apple.com/de/legal/privacy/</a>).</li>
+    <li>Unter Android übernimmt sie der Spracherkennungsdienst des Geräts, in der Regel von Google (<a href="https://policies.google.com/privacy" rel="noopener">https://policies.google.com/privacy</a>).</li>
+    <li>Je nach Gerät und Einstellungen kann die Sprache auf dem Gerät selbst oder auf den Servern dieses Anbieters verarbeitet werden.</li>
+    <li>Die App erhält nur den erkannten Text, vergleicht ihn auf dem Gerät mit dem Satz der Übung und verwirft ihn. Duellum speichert keine Sprachaufnahmen oder Transkripte.</li>
+    <li>Das Vorlesen (Sprachausgabe) nutzt die Systemstimmen deines Geräts.</li>
+  </ul>
 
-    <h3>9. Minderjährige</h3>
-    <p>Duellum richtet sich nicht an Personen unter 16 Jahren, und wir legen wissentlich keine Konten für sie an. Konten werden nur vom Administrator für bestimmte Erwachsene angelegt. Falls du glaubst, dass ein Konto für eine minderjährige Person angelegt wurde, schreib uns, und wir löschen es.</p>
+  <h3>9. Speicherdauer</h3>
+  <ul>
+    <li>Kontodaten und Fortschritt: so lange dein Konto besteht. Wenn du es löschst, werden sie sofort gelöscht.</li>
+    <li>Meldungen, die du abgegeben hast, bleiben ohne deine Kennung gespeichert. Meldungen über dich werden beim Löschen deines Kontos entfernt. Die Kopie des Hinweises, den wir per E-Mail erhalten, wird nicht automatisch gelöscht.</li>
+    <li>Das Benachrichtigungstoken wird beim Abmelden, beim Deaktivieren der Benachrichtigungen oder beim Löschen des Kontos von unserem Server gelöscht.</li>
+    <li>Auf deinem Gerät gespeicherte Daten werden beim Löschen des Kontos oder beim Deinstallieren der App entfernt.</li>
+    <li>Falls der Anbieter automatische Backups aufbewahrt, verschwinden gelöschte Daten daraus, sobald diese ersetzt werden, gemäß den Aufbewahrungsfristen von Supabase.</li>
+  </ul>
 
-    <h3>10. Änderungen</h3>
-    <p>Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben und informieren dich bei wichtigen Änderungen in der App.</p>
+  <h3>10. Deine Rechte und Löschung des Kontos</h3>
+  <p>Du kannst jederzeit deine Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch geltend machen: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <div class="box">
+    Konto in der App löschen: Profil → Konto löschen und bestätigen. Die Löschung erfolgt sofort; bei Apple wird außerdem der Zugriff von Duellum auf dein Apple-Konto widerrufen.
+  </div>
+  <p>Wenn du die App nicht mehr hast, beantrage die Löschung per E-Mail von der Adresse deines Kontos aus. Mehr dazu: <a href="/apps/duellum/delete-account/">https://almogon.com/apps/duellum/delete-account/</a></p>
+  <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, in Deutschland bei der Behörde deines Bundeslandes, in Spanien bei der AEPD (https://www.aepd.es) oder bei der Behörde deines Wohnsitzlandes.</p>
 
-    <h3 id="kontakt">11. Kontakt</h3>
-    <p>Bei Fragen zum Datenschutz oder für Support: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <h3>11. Minderjährige</h3>
+  <p>Duellum ist für Personen ab 16 Jahren und richtet sich nicht an Jüngere. Bei der Registrierung bestätigst du, dass du das Alter erreicht hast. Wenn du glaubst, dass eine Person unter 16 Jahren ein Konto hat, schreib uns, und wir löschen es.</p>
+
+  <h3>12. Änderungen</h3>
+  <p>Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben und informieren dich bei wichtigen Änderungen in der App.</p>
+
+  <h3 id="kontakt">13. Kontakt</h3>
+  <p>Bei Fragen zum Datenschutz oder für Support: <a href={`mailto:${email}`}>{email}</a>.</p>
   </section>
 
   <section id="en" lang="en">
-    <h2>Privacy policy (English summary)</h2>
-    <p>This is a summary. The Spanish and German versions above are the full text.</p>
-    <ul>
-      <li><strong>Controller:</strong> {controller}, <a href={`mailto:${email}`}>{email}</a>.</li>
-      <li><strong>Private app:</strong> there is no public sign-up. The administrator creates every account. No ads, no in-app purchases, no analytics, no tracking.</li>
-      <li><strong>Data:</strong> account email, hashed password, user ID, display name and learning progress (XP, streak, lessons, daily goal, hearts, gems, mistakes to review, level-test results, couple group) and, if notifications are on, an Apple push token and device identifier. Used only to provide the service and the weekly couple "Duel". Never sold or shared.</li>
-      <li><strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)) and legitimate interest in basic security (Art. 6(1)(f)).</li>
-      <li><strong>Processors:</strong> Supabase, Inc., under a DPA, server region {region.en}; password-reset emails are sent through Resend. Duel alerts are sent through Apple's push service (APNs), which receives the token and the alert text (it may include your display name and XP). All traffic uses HTTPS.</li>
-      <li><strong>Microphone and speech:</strong> optional, only for speaking exercises ("Can't speak now" skips them). Speech recognition is performed by Apple's system speech recognition service. The app only receives the recognized text, compares it on the device and discards it. No audio or transcripts are stored or sent to our servers. Text-to-speech uses on-device system voices.</li>
-      <li><strong>Retention:</strong> while the account exists. Deleted immediately when the account is deleted; any provider backups are replaced according to Supabase's retention periods.</li>
-      <li><strong>Your rights and account deletion:</strong> access, rectification, erasure, restriction, portability and objection by email. You can delete your account in the app: <em>Profile → Delete account</em>.</li>
-      <li><strong>Children:</strong> not directed at children under 16.</li>
-      <li><strong>Contact:</strong> <a href={`mailto:${email}`}>{email}</a>.</li>
-    </ul>
+  <h2>Privacy policy (English summary)</h2>
+  <p>This is a summary. The Spanish and German versions above are the full text.</p>
+  <ul>
+    <li><strong>Controller:</strong> {controller}, <a href={`mailto:${email}`}>{email}</a>.</li>
+    <li><strong>The app:</strong> free, for iPhone and Android, with open sign-up (email and password, Google, or Apple on iPhone only). Minimum age 16. No ads, no in-app purchases, no analytics, no tracking.</li>
+    <li><strong>Data:</strong> account email, hashed password, data received from Google or Apple (email, name, identifier; Google may include your profile photo in the account metadata, the app does not use it), user ID, display name, learning progress, group data (group name, challenges, penalties, preset nicknames), reports and blocks, date and version of the accepted terms and, if notifications are on, a push token and device identifier. Never sold.</li>
+    <li><strong>Groups:</strong> private, invite code, up to 10 people. Members see your display name, streak, XP, unit and progress, challenges, penalties and nickname, not your email.</li>
+    <li><strong>Reports and blocks:</strong> we store who reported whom, the display name, group name, reason and optional text (up to 500 characters) and receive an email. The reported person is not told who reported them. A block stores the blocked display name.</li>
+    <li><strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)) and legitimate interests (Art. 6(1)(f)): moderation, proof of acceptance of the terms and basic security.</li>
+    <li><strong>Providers:</strong> Supabase (under a DPA, server region eu-west-1, Ireland, EU), Resend (emails), Apple (sign-in, push, speech on iOS) and Google (sign-in, Firebase Cloud Messaging push, usually speech on Android). Some data may be processed in the United States, under the safeguards provided by the GDPR that each provider applies.</li>
+    <li><strong>Microphone and speech:</strong> optional, only for speaking exercises. Recognition is done by Apple (iOS) or by the device recognition service, usually Google (Android), on the device or on their servers. We store no audio or transcripts.</li>
+    <li><strong>Retention and deletion:</strong> data is kept while the account exists. Delete it in the app (Profile → Delete account) or, without the app, by email from your account address. Reports you filed are kept without your identifier; reports about you are deleted. The email copy of a report is not deleted automatically.</li>
+    <li><strong>Your rights:</strong> access, rectification, erasure, restriction, portability and objection by email, and complaint to a supervisory authority.</li>
+    <li><strong>Contact:</strong> <a href={`mailto:${email}`}>{email}</a>.</li>
+  </ul>
   </section>
 </AppDocument>

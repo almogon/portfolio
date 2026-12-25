@@ -23,7 +23,7 @@ ${alternates}
     .join('\n');
 
   // Standalone pages without language alternates
-  const pages = ['/apps/duellum/privacy/', '/apps/duellum/support/', '/tcg-trader/']
+  const pages = ['/apps/duellum/privacy/', '/apps/duellum/support/', '/apps/duellum/terms/', '/apps/duellum/delete-account/', '/tcg-trader/']
     .map(
       (path) => `  <url>
     <loc>${url(path)}</loc>

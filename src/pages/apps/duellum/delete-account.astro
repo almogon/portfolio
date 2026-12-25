@@ -1,0 +1,105 @@
+---
+import AppDocument from '../../../layouts/AppDocument.astro';
+import duellumIcon from '../../../assets/apps/duellum.png';
+import { appOwner } from '../../../data/apps';
+
+// Account deletion page of the Duellum app (required by Google Play, Data safety).
+const email = appOwner.email;
+const developer = appOwner.name;
+const mailto = `mailto:${email}?subject=Duellum%20-%20delete%20account`;
+---
+
+<AppDocument
+  title="Duellum · Eliminar cuenta · Konto löschen · Delete account"
+  description="Cómo eliminar tu cuenta de Duellum / So löschst du dein Duellum-Konto / How to delete your Duellum account"
+  path="/apps/duellum/delete-account/"
+  appName="Duellum"
+  icon={duellumIcon}
+  subtitle="Eliminar cuenta · Konto löschen · Delete account"
+  sections={[
+    { href: '#es', label: 'Español', hreflang: 'es' },
+    { href: '#de', label: 'Deutsch', hreflang: 'de' },
+    { href: '#en', label: 'English', hreflang: 'en' },
+    { href: '/apps/duellum/privacy/', label: 'Privacidad / Datenschutz / Privacy' },
+    { href: '/apps/duellum/terms/', label: 'Condiciones / Bedingungen / Terms' },
+    { href: '/apps/duellum/support/', label: 'Soporte / Support' },
+  ]}
+  owner={developer}
+>
+  <section id="es" lang="es">
+    <h2>Eliminar tu cuenta de Duellum (español)</h2>
+    <p>Duellum es una app de {developer}. Puedes eliminar tu cuenta y sus datos de dos maneras.</p>
+
+    <h3>Desde la app (inmediato)</h3>
+    <ol>
+      <li>Abre Duellum e inicia sesión.</li>
+      <li>Ve a <em>Perfil</em>.</li>
+      <li>Pulsa <em>Eliminar cuenta</em> y confirma.</li>
+    </ol>
+    <p>Si usas Iniciar sesión con Apple, en iPhone se te pedirá volver a autorizarlo para revocar además el acceso.</p>
+
+    <h3>Sin la app, por email</h3>
+    <p>Escribe a <a href={mailto}>{email}</a> <strong>desde el correo de tu cuenta de Duellum</strong> y pide que la eliminemos. La eliminaremos en un plazo máximo de 30 días. Si usaste Apple con «Ocultar mi correo», indícalo en el mensaje.</p>
+
+    <h3>Qué se borra</h3>
+    <ul>
+      <li>La cuenta: email, contraseña cifrada y vínculo con Google o Apple.</li>
+      <li>Nombre visible, progreso, XP, racha, lecciones, retos, penalizaciones y apodos.</li>
+      <li>Tu pertenencia al grupo (y el grupo, si eras la única persona), tus bloqueos y el token de notificaciones.</li>
+      <li>Las denuncias sobre ti.</li>
+    </ul>
+
+    <h3>Qué no se borra</h3>
+    <ul>
+      <li>Las denuncias que hayas hecho se conservan sin tu identificador.</li>
+      <li>La copia del aviso de una denuncia que recibimos por email no se borra automáticamente.</li>
+      <li>El grupo y su nombre se mantienen para las demás personas si quedan miembros.</li>
+      <li>Las copias de seguridad automáticas del proveedor, si las hay, se sustituyen según sus plazos de retención.</li>
+    </ul>
+    <p>Más información en la <a href="/apps/duellum/privacy/#es">política de privacidad</a>.</p>
+  </section>
+
+  <section id="de" lang="de">
+    <h2>Dein Duellum-Konto löschen (Deutsch)</h2>
+    <p>Duellum ist eine App von {developer}. Du kannst dein Konto und die zugehörigen Daten auf zwei Wegen löschen.</p>
+
+    <h3>In der App (sofort)</h3>
+    <ol>
+      <li>Öffne Duellum und melde dich an.</li>
+      <li>Geh zu <em>Profil</em>.</li>
+      <li>Tippe auf <em>Konto löschen</em> und bestätige.</li>
+    </ol>
+    <p>Wenn du „Mit Apple anmelden“ nutzt, wirst du auf dem iPhone noch einmal um die Bestätigung gebeten, damit auch der Zugriff widerrufen wird.</p>
+
+    <h3>Ohne die App, per E-Mail</h3>
+    <p>Schreib an <a href={mailto}>{email}</a> <strong>von der E-Mail-Adresse deines Duellum-Kontos</strong> und bitte um die Löschung. Wir löschen das Konto innerhalb von höchstens 30 Tagen. Wenn du Apple mit „E-Mail-Adresse verbergen“ genutzt hast, schreib das dazu.</p>
+
+    <h3>Was gelöscht wird</h3>
+    <ul>
+      <li>Das Konto: E-Mail-Adresse, verschlüsseltes Passwort und die Verknüpfung mit Google oder Apple.</li>
+      <li>Anzeigename, Fortschritt, XP, Streak, Lektionen, Herausforderungen, Strafen und Spitznamen.</li>
+      <li>Deine Gruppenmitgliedschaft (und die Gruppe, wenn du allein warst), deine Blockierungen und das Benachrichtigungstoken.</li>
+      <li>Meldungen über dich.</li>
+    </ul>
+
+    <h3>Was nicht gelöscht wird</h3>
+    <ul>
+      <li>Meldungen, die du abgegeben hast, bleiben ohne deine Kennung gespeichert.</li>
+      <li>Die Kopie des Hinweises zu einer Meldung, den wir per E-Mail erhalten, wird nicht automatisch gelöscht.</li>
+      <li>Die Gruppe und ihr Name bleiben für die anderen bestehen, solange es Mitglieder gibt.</li>
+      <li>Automatische Backups des Anbieters, sofern vorhanden, werden gemäß dessen Aufbewahrungsfristen ersetzt.</li>
+    </ul>
+    <p>Mehr dazu in der <a href="/apps/duellum/privacy/#de">Datenschutzerklärung</a>.</p>
+  </section>
+
+  <section id="en" lang="en">
+    <h2>Delete your Duellum account (English)</h2>
+    <p>Duellum is an app by {developer}.</p>
+    <ul>
+      <li><strong>In the app (immediate):</strong> Profile (<em>Perfil / Profil</em>) → <em>Delete account</em> (<em>Eliminar cuenta / Konto löschen</em>) and confirm.</li>
+      <li><strong>By email:</strong> write to <a href={mailto}>{email}</a> from the address of your Duellum account. We delete it within 30 days at most.</li>
+      <li><strong>Deleted:</strong> account, sign-in data, display name, progress, challenges, group membership, blocks, notification token and reports about you.</li>
+      <li><strong>Kept:</strong> reports you filed (without your identifier), the email notice we received for a report, the group and its name while other members remain, and provider backups until they are replaced.</li>
+    </ul>
+  </section>
+</AppDocument>
