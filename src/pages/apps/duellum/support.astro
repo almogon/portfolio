@@ -3,7 +3,7 @@ import AppDocument from '../../../layouts/AppDocument.astro';
 import duellumIcon from '../../../assets/apps/duellum.png';
 import { appOwner } from '../../../data/apps';
 
-// Support page of the Duellum iOS app (Support URL in App Store Connect).
+// Support page of the Duellum app (Support URL in both stores).
 const email = appOwner.email;
 const mailto = `mailto:${email}?subject=Duellum`;
 ---
@@ -20,6 +20,8 @@ const mailto = `mailto:${email}?subject=Duellum`;
     { href: '#de', label: 'Deutsch', hreflang: 'de' },
     { href: '#en', label: 'English', hreflang: 'en' },
     { href: '/apps/duellum/privacy/', label: 'Privacidad / Datenschutz / Privacy' },
+    { href: '/apps/duellum/terms/', label: 'Condiciones / Bedingungen / Terms' },
+    { href: '/apps/duellum/delete-account/', label: 'Eliminar cuenta / Konto löschen / Delete account' },
   ]}
   owner={appOwner.name}
 >
@@ -30,27 +32,46 @@ const mailto = `mailto:${email}?subject=Duellum`;
       <strong>¿Necesitas ayuda?</strong> Escríbeme a <a href={mailto}>{email}</a> contando qué ha pasado y, si puedes, con una captura de pantalla. Respondo lo antes posible.
     </div>
 
-    <h3>No encuentro cómo crear una cuenta</h3>
-    <p>Duellum es una app privada y no tiene registro abierto: las cuentas las crea el administrador. Si deberías tener acceso, escríbeme y te la creo.</p>
+    <h3>Cómo creo una cuenta</h3>
+    <ul>
+      <li>En la pantalla de inicio elige <em>Crear cuenta</em>, escribe tu email y una contraseña de al menos 8 caracteres, y confirma con el código que te enviamos.</li>
+      <li>También puedes pulsar <em>Continuar con Google</em> o, en iPhone, <em>Continuar con Apple</em> (en Android no hay botón de Apple).</li>
+      <li>Después eliges tu nombre visible y el idioma que aprendes, y confirmas que tienes 16 años o más y que aceptas las <a href="/apps/duellum/terms/#es">condiciones</a>.</li>
+    </ul>
+
+    <h3>No me llega el código</h3>
+    <ul>
+      <li>Mira en la carpeta de spam y comprueba que el email está bien escrito.</li>
+      <li>Espera un momento y pulsa <em>Reenviar código</em>. El código caduca en 1 hora.</li>
+      <li>Si ya tenías cuenta con ese email no se crea otra: entra o usa <em>"¿Olvidaste tu contraseña?"</em>.</li>
+      <li>Si sigue sin llegar, escríbeme.</li>
+    </ul>
 
     <h3>He olvidado mi contraseña</h3>
     <ul>
       <li>En la pantalla de inicio de sesión, pulsa <em>"¿Olvidaste tu contraseña?"</em> y escribe tu email.</li>
       <li>Te llegará un email con un <strong>código</strong> (mira también en la carpeta de spam). Caduca en 1 hora.</li>
-      <li>Escribe el código en la app junto con tu contraseña nueva (mínimo 6 caracteres) y entrarás directamente.</li>
+      <li>Escribe el código en la app junto con tu contraseña nueva (mínimo 8 caracteres) y entrarás directamente.</li>
     </ul>
 
     <h3>No puedo hablar o escuchar ahora</h3>
     <p>En los ejercicios de hablar y de escuchar tienes los botones <em>"No puedo hablar ahora"</em> y <em>"No puedo escuchar ahora"</em>. Saltan esos ejercicios durante 1 hora sin penalización. El micrófono solo se usa si das permiso.</p>
 
-    <h3>El Duelo no muestra a mi pareja</h3>
-    <p>Los dos tenéis que estar en el mismo grupo. Quien creó el Duelo tiene el código de invitación en <em>Perfil</em>; la otra persona se une con ese código.</p>
+    <h3>Grupos</h3>
+    <ul>
+      <li>Para competir tenéis que estar en el mismo grupo: una persona lo crea y las demás se unen con el código de invitación, que está en <em>Perfil</em>.</li>
+      <li>Caben como máximo 10 personas. Quien tenga el código puede entrar, así que compártelo solo con quien quieras.</li>
+      <li>Puedes salir desde <em>Perfil → Salir del grupo</em>. Quien lo administra puede expulsar a otras personas.</li>
+    </ul>
+
+    <h3>Denunciar o bloquear a alguien</h3>
+    <p>En la pestaña <em>Duelo</em>, abre el menú junto a la persona y elige <em>Denunciar</em> o <em>Bloquear</em>. Las personas bloqueadas aparecen en <em>Perfil → Personas bloqueadas</em>, donde puedes desbloquearlas. La persona denunciada no sabe quién la denunció.</p>
 
     <h3>He hecho lecciones sin conexión</h3>
     <p>No pasa nada: el progreso se guarda en el dispositivo y se sincroniza solo cuando vuelve la conexión.</p>
 
     <h3>Quiero eliminar mi cuenta</h3>
-    <p>Ve a <em>Perfil → Eliminar cuenta</em> y confirma. Se borran tu cuenta, tu progreso y tu pertenencia al Duelo, sin tener que escribir a nadie. Más detalles en la <a href="/apps/duellum/privacy/#es">política de privacidad</a>.</p>
+    <p>Ve a <em>Perfil → Eliminar cuenta</em> y confirma. Se borran tu cuenta, tu progreso y tu pertenencia al grupo, sin tener que escribir a nadie. Si ya no tienes la app, mira <a href="/apps/duellum/delete-account/#es">cómo pedirlo por email</a>.</p>
   </section>
 
   <section id="de" lang="de">
@@ -60,27 +81,46 @@ const mailto = `mailto:${email}?subject=Duellum`;
       <strong>Brauchst du Hilfe?</strong> Schreib mir an <a href={mailto}>{email}</a>, was passiert ist, wenn möglich mit einem Screenshot. Ich antworte so schnell wie möglich.
     </div>
 
-    <h3>Ich finde keine Registrierung</h3>
-    <p>Duellum ist eine private App ohne offene Registrierung: Die Konten legt der Administrator an. Wenn du Zugang haben solltest, schreib mir und ich lege dein Konto an.</p>
+    <h3>Wie lege ich ein Konto an?</h3>
+    <ul>
+      <li>Wähle auf dem Anmeldebildschirm <em>Konto erstellen</em>, gib deine E-Mail-Adresse und ein Passwort mit mindestens 8 Zeichen ein und bestätige mit dem Code, den wir dir schicken.</li>
+      <li>Du kannst auch <em>Weiter mit Google</em> oder auf dem iPhone <em>Mit Apple fortfahren</em> wählen (unter Android gibt es keine Apple-Schaltfläche).</li>
+      <li>Danach wählst du deinen Anzeigenamen und die Sprache, die du lernst, und bestätigst, dass du mindestens 16 bist und die <a href="/apps/duellum/terms/#de">Nutzungsbedingungen</a> akzeptierst.</li>
+    </ul>
+
+    <h3>Der Code kommt nicht an</h3>
+    <ul>
+      <li>Schau im Spam-Ordner nach und prüfe, ob die E-Mail-Adresse stimmt.</li>
+      <li>Warte kurz und tippe auf <em>Code erneut senden</em>. Der Code ist 1 Stunde gültig.</li>
+      <li>Wenn du mit dieser Adresse schon ein Konto hast, wird kein neues angelegt: Melde dich an oder nutze <em>„Passwort vergessen?“</em>.</li>
+      <li>Kommt er trotzdem nicht, schreib mir.</li>
+    </ul>
 
     <h3>Ich habe mein Passwort vergessen</h3>
     <ul>
       <li>Tippe auf dem Anmeldebildschirm auf <em>„Passwort vergessen?“</em> und gib deine E-Mail-Adresse ein.</li>
       <li>Du bekommst eine E-Mail mit einem <strong>Code</strong> (schau auch im Spam-Ordner nach). Er ist 1 Stunde gültig.</li>
-      <li>Gib den Code zusammen mit deinem neuen Passwort (mindestens 6 Zeichen) in der App ein, dann bist du direkt angemeldet.</li>
+      <li>Gib den Code zusammen mit deinem neuen Passwort (mindestens 8 Zeichen) in der App ein, dann bist du direkt angemeldet.</li>
     </ul>
 
     <h3>Ich kann gerade nicht sprechen oder zuhören</h3>
     <p>Bei den Sprech- und Hörübungen gibt es die Schaltflächen <em>„Ich kann gerade nicht sprechen“</em> und <em>„Ich kann gerade nicht zuhören“</em>. Damit werden diese Übungen 1 Stunde lang ohne Nachteil übersprungen. Das Mikrofon wird nur mit deiner Erlaubnis genutzt.</p>
 
-    <h3>Im Duell sehe ich meinen Partner nicht</h3>
-    <p>Ihr müsst beide in derselben Gruppe sein. Wer das Duell erstellt hat, findet den Einladungscode unter <em>Profil</em>; die andere Person tritt mit diesem Code bei.</p>
+    <h3>Gruppen</h3>
+    <ul>
+      <li>Um gegeneinander anzutreten, müsst ihr in derselben Gruppe sein: Eine Person erstellt sie, die anderen treten mit dem Einladungscode bei, den man unter <em>Profil</em> findet.</li>
+      <li>Höchstens 10 Personen. Wer den Code hat, kann beitreten, also gib ihn nur gezielt weiter.</li>
+      <li>Verlassen kannst du die Gruppe unter <em>Profil → Gruppe verlassen</em>. Wer sie verwaltet, kann andere entfernen.</li>
+    </ul>
+
+    <h3>Jemanden melden oder blockieren</h3>
+    <p>Öffne im Tab <em>Duell</em> das Menü neben der Person und wähle <em>Melden</em> oder <em>Blockieren</em>. Blockierte Personen stehen unter <em>Profil → Blockierte Personen</em>, wo du sie wieder freigeben kannst. Die gemeldete Person erfährt nicht, wer sie gemeldet hat.</p>
 
     <h3>Ich habe offline Lektionen gemacht</h3>
     <p>Kein Problem: Der Fortschritt wird auf dem Gerät gespeichert und automatisch synchronisiert, sobald du wieder online bist.</p>
 
     <h3>Ich möchte mein Konto löschen</h3>
-    <p>Geh zu <em>Profil → Konto löschen</em> und bestätige. Dein Konto, dein Fortschritt und deine Duell-Mitgliedschaft werden gelöscht, ohne dass du jemandem schreiben musst. Mehr dazu in der <a href="/apps/duellum/privacy/#de">Datenschutzerklärung</a>.</p>
+    <p>Geh zu <em>Profil → Konto löschen</em> und bestätige. Dein Konto, dein Fortschritt und deine Gruppenmitgliedschaft werden gelöscht, ohne dass du jemandem schreiben musst. Wenn du die App nicht mehr hast, lies, <a href="/apps/duellum/delete-account/#de">wie du die Löschung per E-Mail beantragst</a>.</p>
   </section>
 
   <section id="en" lang="en">
@@ -91,12 +131,14 @@ const mailto = `mailto:${email}?subject=Duellum`;
     </div>
 
     <ul>
-      <li><strong>No sign-up:</strong> Duellum is a private app; the administrator creates every account. If you should have access, email me.</li>
-      <li><strong>Forgot your password:</strong> on the sign-in screen tap "¿Olvidaste tu contraseña? · Passwort vergessen?", enter your email, then type the <strong>code</strong> you receive (check your spam folder; valid for 1 hour) together with a new password of at least 6 characters.</li>
+      <li><strong>Sign up:</strong> email and password (at least 8 characters, confirmed with a code), Google, or Apple on iPhone. Minimum age 16.</li>
+      <li><strong>The code does not arrive:</strong> check spam and the address, then use "Reenviar código · Code erneut senden". If you already have an account, sign in or reset the password.</li>
+      <li><strong>Forgot your password:</strong> on the sign-in screen tap "¿Olvidaste tu contraseña? · Passwort vergessen?", enter your email, then type the <strong>code</strong> you receive (check your spam folder; valid for 1 hour) together with a new password of at least 8 characters.</li>
       <li><strong>Can't speak or listen right now:</strong> the "No puedo hablar / escuchar ahora" ("Ich kann gerade nicht sprechen / zuhören") buttons skip those exercises for 1 hour with no penalty. The microphone is only used with your permission.</li>
-      <li><strong>Your partner is missing from the Duel:</strong> both of you must be in the same group. The person who created it finds the invite code in the Profile tab (Perfil / Profil).</li>
+      <li><strong>Groups:</strong> up to 10 people, joined with the invite code shown in the Profile tab (Perfil / Profil). You can leave at any time.</li>
+      <li><strong>Report or block:</strong> in the Duel tab, open the menu next to the person.</li>
       <li><strong>Lessons done offline:</strong> progress is saved on the device and synced automatically when you are back online.</li>
-      <li><strong>Delete your account:</strong> Perfil → Eliminar cuenta (Profil → Konto löschen), then confirm. See the <a href="/apps/duellum/privacy/#en">privacy policy</a>.</li>
+      <li><strong>Delete your account:</strong> Perfil → Eliminar cuenta (Profil → Konto löschen), then confirm. Without the app, see <a href="/apps/duellum/delete-account/#en">how to request it by email</a>.</li>
     </ul>
   </section>
 </AppDocument>
